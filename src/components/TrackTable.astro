@@ -1,0 +1,38 @@
+---
+import Icon from "./Icon.astro";
+import { coverBg, initialOf, formatTime, type Track } from "../data/tracks";
+
+const { items, queue = "library" } = Astro.props as { items: Track[]; queue?: string };
+---
+
+<table class="tracks" data-queue={queue}>
+  <thead>
+    <tr>
+      <th class="c-num" scope="col">#</th>
+      <th scope="col">Title</th>
+      <th class="c-album" scope="col">Album</th>
+      <th class="c-time" scope="col">Duration</th>
+      <th class="c-act" scope="col"><span class="sr-only">Actions</span></th>
+    </tr>
+  </thead>
+  <tbody>
+    {items.map((t, i) => (
+      <tr data-row data-id={t.id}>
+        <td class="c-num">
+          <button type="button" class="rowplay" data-play data-id={t.id} aria-label={`Play ${t.title}`}>
+            <span class="n">{i + 1}</span>
+            <Icon name="play" class="i-play" /><Icon name="pause" class="i-pause" />
+            <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+          </button>
+        </td>
+        <td class="c-title">
+          <span class="cover" style={`background:${coverBg(t)}`}><span class="cover-ch">{initialOf(t)}</span></span>
+          <span class="t-text"><span class="t-title">{t.title}</span><span class="t-artist">{t.artist}</span></span>
+        </td>
+        <td class="c-album">{t.album ?? ""}</td>
+        <td class="c-time" data-dur-for={t.id}>{formatTime(t.duration)}</td>
+        <td class="c-act"><button type="button" class="icon-btn" data-add data-id={t.id} aria-label={`Add ${t.title} to a playlist`}><Icon name="plus" /></button></td>
+      </tr>
+    ))}
+  </tbody>
+</table>

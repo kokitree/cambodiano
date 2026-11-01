@@ -1,0 +1,36 @@
+---
+import Icon from "./Icon.astro";
+---
+
+<!-- transition:persist keeps this element (and the music) alive while pages change -->
+<footer class="player panel" transition:persist="player" aria-label="Player">
+  <audio id="audio" preload="none"></audio>
+
+  <div class="np">
+    <span class="cover np-cover" id="np-cover" hidden></span>
+    <div class="np-text">
+      <div class="np-title" id="np-title">Nothing playing</div>
+      <div class="np-artist" id="np-artist">Choose a track to begin</div>
+    </div>
+  </div>
+
+  <div class="transport">
+    <div class="buttons">
+      <button type="button" id="btn-prev" class="ctl" aria-label="Previous track"><Icon name="prev" /></button>
+      <button type="button" id="btn-play" class="ctl play" aria-label="Play"><Icon name="play" class="i-play" /><Icon name="pause" class="i-pause" /></button>
+      <button type="button" id="btn-next" class="ctl" aria-label="Next track"><Icon name="next" /></button>
+    </div>
+    <div class="scrub">
+      <span class="time" id="t-cur">0:00</span>
+      <input class="range" id="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek" disabled />
+      <span class="time" id="t-dur">0:00</span>
+    </div>
+  </div>
+
+  <div class="volume">
+    <button type="button" id="btn-mute" class="ctl" aria-label="Mute"><Icon name="volume" class="i-vol" /><Icon name="mute" class="i-mute" /></button>
+    <input class="range" id="vol" type="range" min="0" max="100" value="80" aria-label="Volume" />
+  </div>
+
+  <p class="sr-only" id="live" role="status" aria-live="polite"></p>
+</footer>

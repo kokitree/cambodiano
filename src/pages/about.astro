@@ -1,0 +1,24 @@
+---
+import Base from "../layouts/Base.astro";
+import { SITE } from "../config";
+---
+
+<Base title="About" description={`About ${SITE.title}: ${SITE.tagline}.`}>
+  <header class="hero hero-small">
+    <h1>About {SITE.title}</h1>
+    <p class="lede">{SITE.description}</p>
+  </header>
+  <section class="section prose">
+    <p>
+      {SITE.title} is {SITE.tagline}: a small place to listen to the voices and songs of Cambodia's golden era.
+    </p>
+    <p>
+      Pick a track from Browse or the Library, and keep playing while you move around the site. Make playlists
+      to keep favourites together. They are saved in your own browser, on this device.
+    </p>
+    <p>
+      Launched from the heart of Phnom Penh by <a href={SITE.maker.url}>{SITE.maker.name}</a>.
+    </p>
+    <p class="muted small">Replace this text with your own story in <code>src/pages/about.astro</code>.</p>
+  </section>
+</Base>

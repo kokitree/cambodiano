@@ -1,0 +1,19 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import TrackTable from "../components/TrackTable.astro";
+import { tracks, totalLabel } from "../data/tracks";
+---
+
+<Base title="Library" description="Every track in the library.">
+  <header class="hero hero-small">
+    <h1>Library</h1>
+    <div class="hero-actions">
+      <button type="button" class="btn-play" data-play-all data-queue="library"><Icon name="play" /><span>Play all</span></button>
+      <span class="muted small">{tracks.length} {tracks.length === 1 ? "track" : "tracks"}, {totalLabel(tracks)}</span>
+    </div>
+  </header>
+  <section class="section">
+    <TrackTable items={tracks} />
+  </section>
+</Base>

@@ -1,0 +1,39 @@
+---
+import Icon from "./Icon.astro";
+import { SITE } from "../config";
+import { tracks } from "../data/tracks";
+
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const here = (href: string) => (path === (href.replace(/\/$/, "") || "/") ? "page" : undefined);
+---
+
+<aside class="sidebar" aria-label="Sidebar">
+  <div class="panel nav-panel">
+    <div class="brand-row">
+      <a class="brand" href="/">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="var(--accent)" /><circle cx="16" cy="16" r="9.5" fill="none" stroke="#1a1300" stroke-opacity=".28" stroke-width="1.2" /><circle cx="16" cy="16" r="4.2" fill="#1a1300" /></svg>
+        <span>{SITE.title}</span>
+      </a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle light and dark theme">
+        <Icon name="moon" class="theme-moon" /><Icon name="sun" class="theme-sun" />
+      </button>
+    </div>
+    <nav class="nav" aria-label="Main">
+      <a href="/" aria-current={here("/")}><Icon name="home" /><span>Browse</span></a>
+      <a href="/library/" aria-current={here("/library/")}><Icon name="library" /><span>Library</span><span class="count">{tracks.length}</span></a>
+      <a class="only-narrow" href="/playlist/" aria-current={here("/playlist/")}><Icon name="list" /><span>Playlists</span></a>
+      <a href="/about/" aria-current={here("/about/")}><Icon name="info" /><span>About</span></a>
+    </nav>
+  </div>
+
+  <div class="panel lists-panel">
+    <div class="lists-head">
+      <h2>Playlists</h2>
+      <button class="btn-ghost" type="button" data-new-playlist><Icon name="plus" /><span>New playlist</span></button>
+    </div>
+    <ul class="playlist-list" id="playlist-list"></ul>
+    <p class="muted small" id="playlist-empty">Make a playlist to keep your favourite songs together.</p>
+  </div>
+
+  <p class="made-by">Launched from the heart of Phnom Penh by <a href={SITE.maker.url}>{SITE.maker.name}</a></p>
+</aside>

@@ -1,0 +1,39 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import { SITE } from "../config";
+import { tracks, coverBg, initialOf, totalLabel } from "../data/tracks";
+---
+
+<Base>
+  <header class="hero">
+    <h1>{SITE.heading}</h1>
+    <p class="lede">{SITE.description}</p>
+    <div class="hero-actions">
+      <button type="button" class="btn-play" data-play-all data-queue="library"><Icon name="play" /><span>Play all</span></button>
+      <span class="muted small">{tracks.length} {tracks.length === 1 ? "track" : "tracks"}, {totalLabel(tracks)}</span>
+    </div>
+  </header>
+
+  <section class="section" aria-labelledby="h-browse">
+    <h2 id="h-browse" class="section-title">Browse</h2>
+    {tracks.length === 0 ? (
+      <p class="muted">No tracks yet. Add audio files to <code>public/audio</code> and run <code>npm run tracks</code>.</p>
+    ) : (
+      <ul class="grid" data-queue="library">
+        {tracks.map((t) => (
+          <li>
+            <button type="button" class="card" data-play data-row data-id={t.id} aria-label={`Play ${t.title} by ${t.artist}`}>
+              <span class="cover cover-lg" style={`background:${coverBg(t)}`}>
+                <span class="cover-ch">{initialOf(t)}</span>
+                <span class="card-play"><Icon name="play" class="i-play" /><Icon name="pause" class="i-pause" /></span>
+              </span>
+              <span class="card-title">{t.title}</span>
+              <span class="card-artist">{t.artist}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    )}
+  </section>
+</Base>

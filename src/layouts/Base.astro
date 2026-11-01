@@ -1,0 +1,108 @@
+---
+import "@fontsource/newsreader/400.css";
+import "@fontsource/newsreader/400-italic.css";
+import "@fontsource/newsreader/600.css";
+import "@fontsource/newsreader/700.css";
+import "../styles/global.css";
+import { ClientRouter } from "astro:transitions";
+import { SITE } from "../config";
+import { tracks, coverBg, initialOf } from "../data/tracks";
+import Sprite from "../components/Sprite.astro";
+import Icon from "../components/Icon.astro";
+import Sidebar from "../components/Sidebar.astro";
+import Player from "../components/Player.astro";
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+}
+const { title, description = SITE.description, noindex = false } = Astro.props;
+const fullTitle = title ? `${title} | ${SITE.title}` : `${SITE.title}: ${SITE.tagline}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogUrl = new URL("/og/default.png", Astro.site).href;
+
+// The player's copy of the library (cover colours are worked out here, once).
+const clientTracks = tracks.map((t) => ({ ...t, bg: coverBg(t), ch: initialOf(t) }));
+const tracksJson = JSON.stringify(clientTracks).replace(/</g, "\\u003c");
+---
+
+<!doctype html>
+<html lang={SITE.lang} data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta property="og:site_name" content={SITE.title} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <ClientRouter />
+
+    <!-- Sets the theme before first paint, and again after every page change. -->
+    <script is:inline>
+      (function () {
+        function apply() {
+          var d = document.documentElement;
+          var dark = matchMedia("(prefers-color-scheme: dark)").matches;
+          try {
+            d.dataset.theme = localStorage.getItem("theme") || (dark ? "dark" : "light");
+          } catch (e) {
+            d.dataset.theme = dark ? "dark" : "light";
+          }
+        }
+        apply();
+        document.addEventListener("astro:after-swap", apply);
+      })();
+    </script>
+  </head>
+  <body>
+    <Sprite />
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="app">
+      <Sidebar />
+      <main id="main" class="panel main" transition:animate="none">
+        <slot />
+      </main>
+      <Player />
+    </div>
+
+    <dialog id="dlg-name" class="dialog" aria-labelledby="dlg-name-title">
+      <form method="dialog">
+        <h2 id="dlg-name-title">New playlist</h2>
+        <label class="sr-only" for="dlg-name-input">Name</label>
+        <input id="dlg-name-input" class="text-input" type="text" maxlength="60" placeholder="Playlist name" autocomplete="off" />
+        <div class="dialog-actions">
+          <button class="btn-solid" value="ok" id="dlg-name-ok">Create</button>
+          <button class="btn-plain" value="cancel" formnovalidate>Cancel</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="dlg-add" class="dialog" aria-labelledby="dlg-add-title">
+      <form method="dialog">
+        <h2 id="dlg-add-title">Add to playlist</h2>
+        <ul class="add-list" id="add-list"></ul>
+        <div class="dialog-actions">
+          <button type="button" class="btn-solid" id="add-new"><Icon name="plus" /><span>New playlist</span></button>
+          <button class="btn-plain" value="cancel" formnovalidate>Close</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script is:inline type="application/json" id="cb-tracks" set:html={tracksJson} />
+    <script>
+      import "../scripts/app.ts";
+    </script>
+  </body>
+</html>

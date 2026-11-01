@@ -1,0 +1,23 @@
+[
+  {
+    "id": "another-artist-quiet-river",
+    "title": "Quiet River",
+    "artist": "Another Artist",
+    "duration": 16,
+    "src": "/audio/Another%20Artist%20-%20Quiet%20River.wav"
+  },
+  {
+    "id": "sample-artist-first-light",
+    "title": "First Light",
+    "artist": "Sample Artist",
+    "duration": 14,
+    "src": "/audio/Sample%20Artist%20-%20First%20Light.wav"
+  },
+  {
+    "id": "sample-artist-second-dawn",
+    "title": "Second Dawn",
+    "artist": "Sample Artist",
+    "duration": 14,
+    "src": "/audio/Sample%20Artist%20-%20Second%20Dawn.wav"
+  }
+]
